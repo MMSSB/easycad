@@ -1,6 +1,6 @@
 <div align="center">
 
-# EasyCAD Studio Pro
+# EasyCAD Studio 
 
 **Effortless 2D CAD Drafting & DXF/DWG Viewer/Editor in Pure HTML, CSS & Vanilla JavaScript**
 
