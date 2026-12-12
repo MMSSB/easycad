@@ -9,7 +9,7 @@
 [![Format Support](https://img.shields.io/badge/Formats-DXF%20%7C%20DWG%20%7C%20SVG%20%7C%20PNG%20%7C%20JSON-818cf8.svg)](#file-formats--export-studio)
 [![Languages](https://img.shields.io/badge/UI%20Languages-10%20(inc.%20RTL%20Arabic)-f59e0b.svg)](#multi-language--rtl-support)
 
-[Live Demo](#quick-start) · [Features](#complete-feature-overview) · [Lego CAD Blocks](#lego-style-parametric-cad-blocks) · [Shortcuts](#keyboard-shortcuts--command-line-aliases) · [Architecture](#architecture--tech-stack)
+[Features](#complete-feature-overview) · [Lego CAD Blocks](#lego-style-parametric-cad-blocks) · [Shortcuts](#keyboard-shortcuts--command-line-aliases) · [Architecture](#architecture--tech-stack)
 
 </div>
 
