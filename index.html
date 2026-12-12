@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EasyCAD Studio Pro — Effortless 2D CAD, DXF &amp; DWG Editor in Your Browser</title>
+<meta name="description" content="A zero-dependency, browser-based 2D CAD studio and DXF/DWG editor built for everyone. Snap Lego-like CAD blocks, edit layers with true AutoCAD ACI colors, and export to DXF, DWG, SVG, and PNG." />
+<style>
+  :root {
+    --bg: #07090e;
+    --bg-elev: #0e131d;
+    --bg-card: #121826;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-bright: rgba(56, 189, 248, 0.35);
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    overflow-x: hidden;
+    line-height: 1.6;
+    background-image:
+      radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.14), transparent 55%),
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Navigation */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(7, 9, 14, 0.8);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid;
+    place-items: center;
+    color: #04070d;
+    font-weight: 900;
+    font-size: 0.95rem;
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .nav-links a:hover {
+    color: var(--text);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #0284c7);
+    color: #030712;
+    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(56, 189, 248, 0.45);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 84px 0 64px;
+    text-align: center;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 5vw, 4.1rem);
+    font-weight: 850;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    max-width: 880px;
+    margin: 0 auto 20px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, #38bdf8, #818cf8, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0 auto 36px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 56px;
+  }
+
+  .hero-actions .btn {
+    padding: 15px 30px;
+    font-size: 1.05rem;
+  }
+
+  /* Interactive CAD Mockup Preview */
+  .preview-shell {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-bright);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(56, 189, 248, 0.15);
+    text-align: left;
+  }
+
+  .preview-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: #0a0e17;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .dots {
+    display: flex;
+    gap: 7px;
+  }
+
+  .dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .dots span:nth-child(1) { background: #ef4444; }
+  .dots span:nth-child(2) { background: #f59e0b; }
+  .dots span:nth-child(3) { background: #10b981; }
+
+  .preview-canvas-area {
+    position: relative;
+    height: 390px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.06), transparent 70%),
+      linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .blueprint-svg {
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.5));
+  }
+
+  .preview-overlay-cta {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(14, 19, 29, 0.92);
+    border: 1px solid var(--border-bright);
+    padding: 10px 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.88rem;
+  }
+
+  /* Highlights Bar */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 44px 0 80px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-card strong {
+    display: block;
+    font-size: 1.65rem;
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .stat-card span {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* Section Headings */
+  .section {
+    padding: 72px 0;
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 48px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+
+  .section-head p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  /* Features Grid */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-bright);
+  }
+
+  .icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* Workflow Steps */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .step {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .step-num {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(129, 140, 248, 0.15);
+    color: var(--accent-2);
+    font-weight: 800;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+  }
+
+  /* Shortcuts Table */
+  .shortcut-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+
+  th {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  kbd {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+
+  /* CTA Banner */
+  .cta-box {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+    border: 1px solid var(--border-bright);
+    border-radius: 24px;
+    padding: 54px 28px;
+    text-align: center;
+    margin: 40px 0 80px;
+  }
+
+  .cta-box h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    margin-bottom: 12px;
+  }
+
+  .cta-box p {
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 28px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .nav-links {
+      display: none;
+    }
+    .preview-canvas-area {
+      height: 290px;
+    }
+    .preview-overlay-cta {
+      position: static;
+      margin: 12px;
+      justify-content: space-between;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <div class="brand-badge">EC</div>
+      <span>EasyCAD Studio <small style="color:var(--accent);font-weight:600;">Pro</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#workflow">How It Works</a>
+      <a href="#shortcuts">Shortcuts</a>
+    </nav>
+    <a href="easycad.html" class="btn btn-primary">Launch App &rarr;</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero container">
+    <div class="pill">100% Free &bull; Zero Dependencies &bull; Runs Offline in Browser</div>
+    <h1>CAD Drawing Made as Easy as <span>Snapping Lego Blocks</span></h1>
+    <p>
+      Open, edit, and create <strong>DXF</strong> and <strong>DWG</strong> drawings without steep engineering software. Built with pure HTML, CSS, and JavaScript for homeowners, makers, students, and pros alike.
+    </p>
+    <div class="hero-actions">
+      <a href="easycad.html" class="btn btn-primary">Open EasyCAD Studio (`easycad.html`)</a>
+      <a href="#features" class="btn btn-secondary">Explore Features</a>
+    </div>
+
+    <!-- Blueprint Preview Card -->
+    <div class="preview-shell">
+      <div class="preview-topbar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span>floorplan_studio.dxf &mdash; Layer: WALLS (ACI 4 Cyan)</span>
+        <span>Zoom: 125% &bull; OSNAP: ON</span>
+      </div>
+      <div class="preview-canvas-area">
+        <svg class="blueprint-svg" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer Walls -->
+          <rect x="60" y="35" width="520" height="230" stroke="#38bdf8" stroke-width="5"/>
+          <rect x="70" y="45" width="500" height="210" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <!-- Interior Partition -->
+          <line x1="310" y1="35" x2="310" y2="175" stroke="#38bdf8" stroke-width="4"/>
+          <!-- Swing Door Arc -->
+          <path d="M 310 175 L 365 175 A 55 55 0 0 1 310 230 Z" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2"/>
+          <!-- Furniture Block (Bed) -->
+          <rect x="95" y="65" width="120" height="85" rx="6" fill="rgba(250,204,21,0.1)" stroke="#facc15" stroke-width="2"/>
+          <rect x="103" y="75" width="28" height="26" rx="4" stroke="#facc15" stroke-width="1.5"/>
+          <rect x="103" y="112" width="28" height="26" rx="4" stroke="#facc15" stroke-width="1.5"/>
+          <!-- Dining Table Block -->
+          <circle cx="450" cy="145" r="42" fill="rgba(232,121,249,0.1)" stroke="#e879f9" stroke-width="2"/>
+          <circle cx="450" cy="88" r="10" stroke="#e879f9" stroke-width="1.5"/>
+          <circle cx="450" cy="202" r="10" stroke="#e879f9" stroke-width="1.5"/>
+          <circle cx="393" cy="145" r="10" stroke="#e879f9" stroke-width="1.5"/>
+          <circle cx="507" cy="145" r="10" stroke="#e879f9" stroke-width="1.5"/>
+          <!-- Dimension Line -->
+          <line x1="60" y1="282" x2="580" y2="282" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="60" y1="274" x2="60" y2="290" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="580" y1="274" x2="580" y2="290" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="275" y="271" width="90" height="20" rx="4" fill="#0e131d"/>
+          <text x="320" y="285" fill="#f1f5f9" font-size="11" font-family="monospace" text-anchor="middle">12,000 mm</text>
+        </svg>
+        <div class="preview-overlay-cta">
+          <span>Ready to draw or open a CAD file?</span>
+          <a href="easycad.html" class="btn btn-primary" style="padding:8px 16px;font-size:0.85rem;">Start Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <strong>DXF &amp; DWG</strong>
+        <span>Import &amp; Export Support</span>
+      </div>
+      <div class="stat-card">
+        <strong>40+ Blocks</strong>
+        <span>Drag &amp; Drop Lego CAD Library</span>
+      </div>
+      <div class="stat-card">
+        <strong>256 ACI Colors</strong>
+        <span>True AutoCAD Layer Palette</span>
+      </div>
+      <div class="stat-card">
+        <strong>10 Languages</strong>
+        <span>Includes Full RTL Arabic UI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section container">
+    <div class="section-head">
+      <h2>Everything You Need, Without the Complexity</h2>
+      <p>Designed so anyone can sketch floor plans, mechanical parts, or laser-cut paths in minutes.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-box">&#129513;</div>
+        <h3>40+ Lego-Style CAD Blocks</h3>
+        <p>Stamp doors, windows, beds, sofas, kitchen fixtures, gears, bolts, and trees with live scale and rotation sliders.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">&#127912;</div>
+        <h3>True AutoCAD Layer &amp; ACI Colors</h3>
+        <p>Full 256 AutoCAD Color Index support, per-layer visibility toggles, and instant Monochrome / Blueprint display modes.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">&#9986;&#65039;</div>
+        <h3>Smart Trim, Offset &amp; Fillet</h3>
+        <p>Hover over any intersecting line to preview exact cut segments before clicking, or offset walls in one step.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">&#128433;&#65039;</div>
+        <h3>Direct Drag &amp; Visual Rotation</h3>
+        <p>Click any shape to drag it directly, resize via blue corner grips, or spin it with the visual rotation wheel handle.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">&#128269;</div>
+        <h3>Super Dynamic Mouse Zoom</h3>
+        <p>Cursor-anchored smooth zooming from 0.01% to 10,000,000% with Zoom Window, Zoom Selection, and double-click Fit.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">&#128190;</div>
+        <h3>Export Studio Preview (`Ctrl+S`)</h3>
+        <p>Preview your drawing with custom backgrounds, B&amp;W print mode, and up to 3x resolution before saving to DXF, DWG, PNG, or SVG.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section id="workflow" class="section container">
+    <div class="section-head">
+      <h2>From Blank Canvas to Blueprint in 3 Steps</h2>
+      <p>No installation, no account sign-up, and no external CSS or JS frameworks required.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">STEP 01</span>
+        <h3>Open or Start Fresh</h3>
+        <p style="color:var(--text-muted);margin-top:6px;">Launch <code>easycad.html</code> and either drop an existing <code>.dxf</code> / <code>.dwg</code> file onto the canvas or pick a clean grid.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">STEP 02</span>
+        <h3>Snap Shapes &amp; Blocks</h3>
+        <p style="color:var(--text-muted);margin-top:6px;">Use magnetic OSNAP guides, Ortho (F8), and pre-built furniture or mechanical blocks to assemble your layout.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">STEP 03</span>
+        <h3>Preview &amp; Export</h3>
+        <p style="color:var(--text-muted);margin-top:6px;">Press <code>Ctrl+S</code> to open the Export Studio modal and download print-ready PNGs, SVGs, or CAD files.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shortcuts -->
+  <section id="shortcuts" class="section container">
+    <div class="section-head">
+      <h2>Familiar AutoCAD Shortcuts</h2>
+      <p>Works with intuitive mouse clicks for beginners and classic keyboard aliases for power users.</p>
+    </div>
+    <div class="shortcut-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Command / Shortcut</th>
+            <th>Action</th>
+            <th>Beginner-Friendly Alternative</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><kbd>L</kbd> / <kbd>C</kbd> / <kbd>REC</kbd></td>
+            <td>Draw Line, Circle, or Rectangle</td>
+            <td>Click icons on the top Ribbon toolbar</td>
+          </tr>
+          <tr>
+            <td><kbd>TR</kbd> / <kbd>O</kbd> / <kbd>F</kbd></td>
+            <td>Trim, Offset, or Fillet corners</td>
+            <td>Hover over lines for live red cut preview</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl + S</kbd></td>
+            <td>Open Live Export &amp; Save Studio</td>
+            <td>Click the Save / Export button in top bar</td>
+          </tr>
+          <tr>
+            <td><kbd>F8</kbd> / <kbd>F3</kbd></td>
+            <td>Toggle Ortho 90&deg; Lock &amp; OSNAP</td>
+            <td>Click status bar chips at bottom of screen</td>
+          </tr>
+          <tr>
+            <td><kbd>Esc</kbd></td>
+            <td>Cancel tool, close modal, or deselect</td>
+            <td>Right-click anywhere on the canvas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="container">
+    <div class="cta-box">
+      <h2>Ready to Start Drawing?</h2>
+      <p>Jump straight into the full CAD workspace right in your browser—no downloads or setup needed.</p>
+      <a href="easycad.html" class="btn btn-primary" style="padding:16px 34px;font-size:1.05rem;">Launch EasyCAD Studio (`easycad.html`)</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>EasyCAD Studio Pro</strong> &mdash; Pure HTML5 Canvas, CSS &amp; Vanilla JavaScript</div>
+    <div><a href="easycad.html" style="color:var(--accent);">Open Editor &rarr;</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
