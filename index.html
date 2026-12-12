@@ -7,18 +7,19 @@
 <meta name="description" content="A zero-dependency, browser-based 2D CAD studio and DXF/DWG editor built for everyone. Snap Lego-like CAD blocks, edit layers with true AutoCAD ACI colors, and export to DXF, DWG, SVG, and PNG." />
 <style>
   :root {
-    --bg: #07090e;
-    --bg-elev: #0e131d;
-    --bg-card: #121826;
-    --border: rgba(255, 255, 255, 0.09);
-    --border-bright: rgba(56, 189, 248, 0.35);
-    --text: #f1f5f9;
+    --bg: #06080d;
+    --bg-elev: #0c111b;
+    --bg-card: #111725;
+    --bg-card-hover: #161f32;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-bright: rgba(56, 189, 248, 0.4);
+    --text: #f8fafc;
     --text-muted: #94a3b8;
     --accent: #38bdf8;
     --accent-2: #818cf8;
     --green: #10b981;
     --amber: #f59e0b;
-    --radius: 16px;
+    --radius: 18px;
   }
 
   * {
@@ -36,12 +37,13 @@
 
   body {
     overflow-x: hidden;
-    line-height: 1.6;
+    line-height: 1.65;
     background-image:
-      radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.14), transparent 55%),
-      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 100% 100%, 40px 40px, 40px 40px;
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.16), transparent 65%),
+      radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.09), transparent 45%),
+      linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
   }
 
   a {
@@ -51,9 +53,36 @@
 
   .container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1220px;
     margin: 0 auto;
     padding: 0 24px;
+  }
+
+  /* Top Desktop Recommendation Banner */
+  .device-notice-bar {
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.16), rgba(56, 189, 248, 0.14));
+    border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 9px 16px;
+    text-align: center;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .device-notice-badge {
+    background: rgba(56, 189, 248, 0.2);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   /* Navigation */
@@ -61,13 +90,14 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    backdrop-filter: blur(14px);
-    background: rgba(7, 9, 14, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(6, 8, 13, 0.82);
     border-bottom: 1px solid var(--border);
   }
 
   .nav {
-    height: 70px;
+    height: 72px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -79,30 +109,34 @@
     align-items: center;
     gap: 12px;
     font-weight: 800;
-    font-size: 1.15rem;
+    font-size: 1.18rem;
     letter-spacing: -0.02em;
   }
 
   .brand-badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     display: grid;
     place-items: center;
     color: #04070d;
     font-weight: 900;
-    font-size: 0.95rem;
-    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+    font-size: 0.98rem;
+    box-shadow: 0 6px 22px rgba(56, 189, 248, 0.35);
   }
 
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 30px;
     color: var(--text-muted);
     font-size: 0.95rem;
     font-weight: 500;
+  }
+
+  .nav-links a {
+    transition: color 0.18s ease;
   }
 
   .nav-links a:hover {
@@ -118,20 +152,20 @@
     border-radius: 12px;
     font-weight: 700;
     font-size: 0.95rem;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     cursor: pointer;
     border: 1px solid transparent;
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, var(--accent), #0284c7);
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
     color: #030712;
-    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.32);
   }
 
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(56, 189, 248, 0.45);
+    box-shadow: 0 14px 34px rgba(56, 189, 248, 0.48);
   }
 
   .btn-secondary {
@@ -141,13 +175,14 @@
   }
 
   .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
   }
 
   /* Hero Section */
   .hero {
-    padding: 84px 0 64px;
+    padding: 76px 0 64px;
     text-align: center;
   }
 
@@ -155,7 +190,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 14px;
+    padding: 6px 15px;
     border-radius: 999px;
     background: rgba(56, 189, 248, 0.1);
     border: 1px solid rgba(56, 189, 248, 0.3);
@@ -166,12 +201,12 @@
   }
 
   .hero h1 {
-    font-size: clamp(2.3rem, 5vw, 4.1rem);
+    font-size: clamp(2.4rem, 5.2vw, 4.25rem);
     font-weight: 850;
-    line-height: 1.1;
+    line-height: 1.08;
     letter-spacing: -0.035em;
-    max-width: 880px;
-    margin: 0 auto 20px;
+    max-width: 900px;
+    margin: 0 auto 22px;
   }
 
   .hero h1 span {
@@ -180,11 +215,11 @@
     -webkit-text-fill-color: transparent;
   }
 
-  .hero p {
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
+  .hero-lead {
+    font-size: clamp(1.05rem, 2vw, 1.24rem);
     color: var(--text-muted);
-    max-width: 680px;
-    margin: 0 auto 36px;
+    max-width: 700px;
+    margin: 0 auto 32px;
   }
 
   .hero-actions {
@@ -192,7 +227,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 14px;
-    margin-bottom: 56px;
+    margin-bottom: 24px;
   }
 
   .hero-actions .btn {
@@ -200,13 +235,55 @@
     font-size: 1.05rem;
   }
 
-  /* Interactive CAD Mockup Preview */
+  /* Dedicated PC / Laptop Note Card in Hero */
+  .pc-note-box {
+    max-width: 680px;
+    margin: 0 auto 52px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: left;
+    font-size: 0.92rem;
+    color: #fef3c7;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .pc-note-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--amber);
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .pc-note-box strong {
+    color: #fde68a;
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+  }
+
+  .pc-note-box span {
+    color: rgba(254, 243, 199, 0.85);
+    font-size: 0.88rem;
+  }
+
+  /* Interactive CAD Workspace Mockup */
   .preview-shell {
     background: var(--bg-elev);
     border: 1px solid var(--border-bright);
-    border-radius: 20px;
+    border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(56, 189, 248, 0.15);
+    box-shadow: 0 34px 100px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.18);
     text-align: left;
   }
 
@@ -214,11 +291,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 18px;
-    background: #0a0e17;
+    padding: 13px 20px;
+    background: #080c14;
     border-bottom: 1px solid var(--border);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .dots {
@@ -236,13 +315,40 @@
   .dots span:nth-child(2) { background: #f59e0b; }
   .dots span:nth-child(3) { background: #10b981; }
 
+  .preview-ribbon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    background: #0d1320;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    overflow-x: auto;
+  }
+
+  .ribbon-chip {
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .ribbon-chip.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
   .preview-canvas-area {
     position: relative;
-    height: 390px;
+    height: 410px;
     background:
-      radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.06), transparent 70%),
-      linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+      radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.07), transparent 70%),
+      linear-gradient(rgba(56, 189, 248, 0.065) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.065) 1px, transparent 1px);
     background-size: 100% 100%, 28px 28px, 28px 28px;
     display: flex;
     align-items: center;
@@ -252,39 +358,47 @@
 
   .blueprint-svg {
     width: 100%;
-    max-width: 680px;
+    max-width: 700px;
     height: auto;
-    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
   }
 
   .preview-overlay-cta {
     position: absolute;
     bottom: 20px;
     right: 20px;
-    background: rgba(14, 19, 29, 0.92);
+    background: rgba(12, 17, 27, 0.94);
+    backdrop-filter: blur(10px);
     border: 1px solid var(--border-bright);
-    padding: 10px 16px;
-    border-radius: 12px;
+    padding: 11px 18px;
+    border-radius: 13px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     font-size: 0.88rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
   }
 
   /* Highlights Bar */
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 16px;
-    margin: 44px 0 80px;
+    margin: 44px 0 72px;
   }
 
   .stat-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 20px;
+    padding: 22px;
     text-align: center;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .stat-card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-2px);
   }
 
   .stat-card strong {
@@ -306,12 +420,12 @@
 
   .section-head {
     text-align: center;
-    max-width: 660px;
+    max-width: 680px;
     margin: 0 auto 48px;
   }
 
   .section-head h2 {
-    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-size: clamp(1.85rem, 3.5vw, 2.55rem);
     font-weight: 800;
     letter-spacing: -0.025em;
     margin-bottom: 12px;
@@ -325,7 +439,7 @@
   /* Features Grid */
   .grid-3 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
     gap: 20px;
   }
 
@@ -333,29 +447,31 @@
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 26px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    padding: 28px;
+    transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
   }
 
   .card:hover {
     transform: translateY(-4px);
     border-color: var(--border-bright);
+    background: var(--bg-card-hover);
   }
 
   .icon-box {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 12px;
     background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.22);
     color: var(--accent);
     display: grid;
     place-items: center;
-    font-size: 1.3rem;
-    margin-bottom: 16px;
+    font-size: 1.35rem;
+    margin-bottom: 18px;
   }
 
   .card h3 {
-    font-size: 1.15rem;
+    font-size: 1.16rem;
     margin-bottom: 8px;
   }
 
@@ -367,7 +483,7 @@
   /* Workflow Steps */
   .steps {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 20px;
   }
 
@@ -375,18 +491,18 @@
     background: var(--bg-elev);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 24px;
+    padding: 26px;
   }
 
   .step-num {
     display: inline-block;
-    padding: 4px 10px;
+    padding: 4px 11px;
     border-radius: 8px;
     background: rgba(129, 140, 248, 0.15);
     color: var(--accent-2);
     font-weight: 800;
     font-size: 0.82rem;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
   /* Shortcuts Table */
@@ -394,7 +510,7 @@
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    overflow: hidden;
+    overflow-x: auto;
   }
 
   table {
@@ -404,7 +520,7 @@
   }
 
   th, td {
-    padding: 14px 20px;
+    padding: 15px 22px;
     border-bottom: 1px solid var(--border);
     font-size: 0.95rem;
   }
@@ -413,6 +529,10 @@
     background: rgba(255, 255, 255, 0.03);
     color: var(--text-muted);
     font-weight: 600;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
   }
 
   kbd {
@@ -430,20 +550,33 @@
     background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
     border: 1px solid var(--border-bright);
     border-radius: 24px;
-    padding: 54px 28px;
+    padding: 56px 28px;
     text-align: center;
     margin: 40px 0 80px;
   }
 
   .cta-box h2 {
-    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    font-size: clamp(1.75rem, 3.5vw, 2.45rem);
     margin-bottom: 12px;
   }
 
   .cta-box p {
     color: var(--text-muted);
-    max-width: 560px;
+    max-width: 580px;
     margin: 0 auto 28px;
+  }
+
+  .cta-subnote {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 0.88rem;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    padding: 7px 15px;
+    border-radius: 999px;
   }
 
   footer {
@@ -461,22 +594,32 @@
     gap: 16px;
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 760px) {
     .nav-links {
       display: none;
     }
     .preview-canvas-area {
-      height: 290px;
+      height: 300px;
     }
     .preview-overlay-cta {
       position: static;
       margin: 12px;
       justify-content: space-between;
     }
+    .pc-note-box {
+      flex-direction: column;
+      text-align: center;
+    }
   }
 </style>
 </head>
 <body>
+
+<!-- Best Experience PC / Laptop Top Banner -->
+<div class="device-notice-bar" role="note">
+  <span class="device-notice-badge">Desktop Tip</span>
+  <span>For the best drafting precision, mouse-wheel Super Zoom, and full workspace layout, open <strong>EasyCAD Studio</strong> on a <strong>PC or Laptop</strong>.</span>
+</div>
 
 <header>
   <div class="container nav">
@@ -496,14 +639,24 @@
 <main>
   <!-- Hero -->
   <section class="hero container">
-    <div class="pill">100% Free &bull; Zero Dependencies &bull; Runs Offline in Browser</div>
+    <div class="pill">Zero Dependencies &bull; Runs Offline in Browser &bull; DXF &amp; DWG Ready</div>
     <h1>CAD Drawing Made as Easy as <span>Snapping Lego Blocks</span></h1>
-    <p>
+    <p class="hero-lead">
       Open, edit, and create <strong>DXF</strong> and <strong>DWG</strong> drawings without steep engineering software. Built with pure HTML, CSS, and JavaScript for homeowners, makers, students, and pros alike.
     </p>
+
     <div class="hero-actions">
       <a href="easycad.html" class="btn btn-primary">Open EasyCAD Studio (`easycad.html`)</a>
       <a href="#features" class="btn btn-secondary">Explore Features</a>
+    </div>
+
+    <!-- Clear PC / Laptop Recommendation Note -->
+    <div class="pc-note-box">
+      <div class="pc-note-icon">&#128187;</div>
+      <div>
+        <strong>Recommended: Open on a PC or Laptop</strong>
+        <span>While EasyCAD works on mobile screens, using a <strong>desktop or laptop with a mouse and keyboard</strong> unlocks smooth cursor-anchored wheel zooming, OSNAP precision, and keyboard shortcuts (<code>L</code>, <code>TR</code>, <code>Ctrl+S</code>).</span>
+      </div>
     </div>
 
     <!-- Blueprint Preview Card -->
@@ -511,7 +664,17 @@
       <div class="preview-topbar">
         <div class="dots"><span></span><span></span><span></span></div>
         <span>floorplan_studio.dxf &mdash; Layer: WALLS (ACI 4 Cyan)</span>
-        <span>Zoom: 125% &bull; OSNAP: ON</span>
+        <span>Zoom: 125% &bull; OSNAP: ON &bull; ORTHO: F8</span>
+      </div>
+      <div class="preview-ribbon">
+        <span class="ribbon-chip active">&#9998; Line (L)</span>
+        <span class="ribbon-chip">&#9633; Box (REC)</span>
+        <span class="ribbon-chip">&#9711; Circle (C)</span>
+        <span class="ribbon-chip">&#9986; Trim (TR)</span>
+        <span class="ribbon-chip">&#10697; Offset (O)</span>
+        <span class="ribbon-chip">&#129513; 40+ Lego Blocks</span>
+        <span class="ribbon-chip">&#127912; Layers &amp; Colors &#9662;</span>
+        <span class="ribbon-chip">&#128190; Export Studio (Ctrl+S)</span>
       </div>
       <div class="preview-canvas-area">
         <svg class="blueprint-svg" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -521,7 +684,7 @@
           <!-- Interior Partition -->
           <line x1="310" y1="35" x2="310" y2="175" stroke="#38bdf8" stroke-width="4"/>
           <!-- Swing Door Arc -->
-          <path d="M 310 175 L 365 175 A 55 55 0 0 1 310 230 Z" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2"/>
+          <path d="M 310 175 L 365 175 A 55 55 0 0 1 310 230 Z" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
           <!-- Furniture Block (Bed) -->
           <rect x="95" y="65" width="120" height="85" rx="6" fill="rgba(250,204,21,0.1)" stroke="#facc15" stroke-width="2"/>
           <rect x="103" y="75" width="28" height="26" rx="4" stroke="#facc15" stroke-width="1.5"/>
@@ -532,11 +695,15 @@
           <circle cx="450" cy="202" r="10" stroke="#e879f9" stroke-width="1.5"/>
           <circle cx="393" cy="145" r="10" stroke="#e879f9" stroke-width="1.5"/>
           <circle cx="507" cy="145" r="10" stroke="#e879f9" stroke-width="1.5"/>
+          <!-- Active Selection Box + Rotation Handle -->
+          <rect x="401" y="71" width="123" height="148" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="462" y1="71" x2="462" y2="52" stroke="#10b981" stroke-width="1.5"/>
+          <circle cx="462" cy="49" r="5" fill="#10b981"/>
           <!-- Dimension Line -->
           <line x1="60" y1="282" x2="580" y2="282" stroke="#94a3b8" stroke-width="1.2"/>
           <line x1="60" y1="274" x2="60" y2="290" stroke="#94a3b8" stroke-width="1.2"/>
           <line x1="580" y1="274" x2="580" y2="290" stroke="#94a3b8" stroke-width="1.2"/>
-          <rect x="275" y="271" width="90" height="20" rx="4" fill="#0e131d"/>
+          <rect x="275" y="271" width="90" height="20" rx="4" fill="#0c111b"/>
           <text x="320" y="285" fill="#f1f5f9" font-size="11" font-family="monospace" text-anchor="middle">12,000 mm</text>
         </svg>
         <div class="preview-overlay-cta">
@@ -582,7 +749,7 @@
       <div class="card">
         <div class="icon-box">&#127912;</div>
         <h3>True AutoCAD Layer &amp; ACI Colors</h3>
-        <p>Full 256 AutoCAD Color Index support, per-layer visibility toggles, and instant Monochrome / Blueprint display modes.</p>
+        <p>Full 256 AutoCAD Color Index support, per-layer visibility toggles, and instant Monochrome or Blueprint display modes.</p>
       </div>
       <div class="card">
         <div class="icon-box">&#9986;&#65039;</div>
@@ -616,13 +783,13 @@
     <div class="steps">
       <div class="step">
         <span class="step-num">STEP 01</span>
-        <h3>Open or Start Fresh</h3>
-        <p style="color:var(--text-muted);margin-top:6px;">Launch <code>easycad.html</code> and either drop an existing <code>.dxf</code> / <code>.dwg</code> file onto the canvas or pick a clean grid.</p>
+        <h3>Open on PC or Laptop</h3>
+        <p style="color:var(--text-muted);margin-top:6px;">Launch <code>easycad.html</code> on your desktop or laptop browser and drop an existing <code>.dxf</code> / <code>.dwg</code> file onto the canvas or start on a fresh grid.</p>
       </div>
       <div class="step">
         <span class="step-num">STEP 02</span>
         <h3>Snap Shapes &amp; Blocks</h3>
-        <p style="color:var(--text-muted);margin-top:6px;">Use magnetic OSNAP guides, Ortho (F8), and pre-built furniture or mechanical blocks to assemble your layout.</p>
+        <p style="color:var(--text-muted);margin-top:6px;">Use magnetic OSNAP guides, Ortho (F8), and pre-built furniture or mechanical blocks to assemble your layout effortlessly.</p>
       </div>
       <div class="step">
         <span class="step-num">STEP 03</span>
@@ -683,14 +850,19 @@
     <div class="cta-box">
       <h2>Ready to Start Drawing?</h2>
       <p>Jump straight into the full CAD workspace right in your browser—no downloads or setup needed.</p>
-      <a href="easycad.html" class="btn btn-primary" style="padding:16px 34px;font-size:1.05rem;">Launch EasyCAD Studio (`easycad.html`)</a>
+      <div>
+        <a href="easycad.html" class="btn btn-primary" style="padding:16px 34px;font-size:1.05rem;">Launch EasyCAD Studio </a>
+      </div>
+      <div class="cta-subnote">
+        &#128187; Best experienced on a <strong>PC or Laptop</strong> with a mouse &amp; keyboard
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="container footer-inner">
-    <div><strong>EasyCAD Studio Pro</strong> &mdash; Pure HTML5 Canvas, CSS &amp; Vanilla JavaScript</div>
+    <div><strong>EasyCAD Studio Pro</strong> &mdash; Pure HTML5 Canvas, CSS &amp; Vanilla JavaScript (Best on PC / Laptop)</div>
     <div><a href="easycad.html" style="color:var(--accent);">Open Editor &rarr;</a></div>
   </div>
 </footer>
